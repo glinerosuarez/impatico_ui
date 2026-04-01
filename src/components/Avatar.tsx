@@ -1,7 +1,10 @@
 "use client";
 
+import Image from "next/image";
+
 interface AvatarProps {
   name: string;
+  src?: string;
   size?: number;
   className?: string;
 }
@@ -15,7 +18,24 @@ const colors = [
   "bg-teal-200 text-teal-800",
 ];
 
-export function Avatar({ name, size = 40, className = "" }: AvatarProps) {
+export function Avatar({ name, src, size = 40, className = "" }: AvatarProps) {
+  if (src) {
+    return (
+      <div
+        className={`rounded-full overflow-hidden shrink-0 ${className}`}
+        style={{ width: size, height: size }}
+      >
+        <Image
+          src={src}
+          alt={name}
+          width={size}
+          height={size}
+          className="w-full h-full object-cover"
+        />
+      </div>
+    );
+  }
+
   const initials = name
     .split(" ")
     .map((n) => n[0])

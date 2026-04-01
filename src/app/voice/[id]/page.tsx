@@ -27,7 +27,7 @@ export default function VoiceProfilePage({ params }: { params: Promise<{ id: str
             <div className="h-44 bg-gradient-to-br from-amber-200 to-emerald-200" />
             <div className="p-5 relative">
               <div className="absolute -top-10 left-5">
-                <Avatar name={voice.name} size={80} className="border-4 border-card" />
+                <Avatar name={voice.name} src={voice.avatar} size={80} className="border-4 border-card" />
               </div>
               <div className="mt-10">
                 <div className="flex items-center justify-between">

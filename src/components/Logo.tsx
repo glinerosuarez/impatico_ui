@@ -45,12 +45,12 @@ export function CompanyLogo({ company, size = 24 }: { company: string; size?: nu
           </svg>
         </div>
       );
-    case "ramp":
+    case "usc":
       return (
         <div className="flex items-center justify-center" style={{ width: size, height: size }}>
-          <svg width={size * 0.8} height={size * 0.8} viewBox="0 0 24 24">
-            <rect width="24" height="24" rx="4" fill="#0A0A0A" />
-            <line x1="16" y1="4" x2="8" y2="20" stroke="#4ADE80" strokeWidth="3" />
+          <svg width={size * 0.9} height={size * 0.9} viewBox="0 0 24 24">
+            <rect width="24" height="24" rx="4" fill="#990000" />
+            <text x="12" y="16" textAnchor="middle" fill="#FFC72C" fontSize="10" fontWeight="bold" fontFamily="sans-serif">SC</text>
           </svg>
         </div>
       );

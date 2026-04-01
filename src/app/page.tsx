@@ -44,7 +44,7 @@ export default function FeedPage() {
 
             {/* Topic percentages */}
             <div className="flex items-center gap-4 text-xs text-muted">
-              <span className="font-medium">2024</span>
+              <span className="font-medium">2026</span>
               <div className="flex items-center gap-1">
                 <div className="w-2.5 h-2.5 rounded-sm bg-env" />
                 <span>42%</span>

@@ -52,7 +52,7 @@ export function CompanyLeftSidebar() {
         <div className="space-y-3">
           {voices.slice(0, 3).map((v) => (
             <Link key={v.id} href={`/voice/${v.id}`} className="flex items-center gap-3 hover:bg-hover rounded-lg p-1.5 -mx-1.5 transition-colors">
-              <Avatar name={v.name} size={32} />
+              <Avatar name={v.name} src={v.avatar} size={32} />
               <div className="min-w-0">
                 <p className="text-sm font-medium truncate">{v.name}</p>
                 <p className="text-xs text-muted">{v.followers.toLocaleString()} followers</p>

@@ -130,7 +130,7 @@ function SummaryTab({ company }: { company: typeof companies[0] }) {
         <div className="flex gap-4 overflow-x-auto">
           {executives.map((exec, i) => (
             <div key={i} className="shrink-0 text-center">
-              <Avatar name={exec.name} size={56} className="mx-auto mb-2" />
+              <Avatar name={exec.name} src={exec.image} size={56} className="mx-auto mb-2" />
               <p className="text-xs font-medium">{exec.name}</p>
               <p className="text-xs text-muted">{exec.title}</p>
               <p className="text-xs text-muted">Age: {exec.age}</p>
@@ -246,7 +246,7 @@ function ESGStrategyTab({ company }: { company: typeof companies[0] }) {
       <div className="bg-card rounded-xl border border-border p-5">
         <h2 className="text-sm font-semibold mb-4">Goals & Timeline</h2>
         <div className="flex items-start gap-0">
-          {["May 2025", "June 2025", "July 2025", "Aug 2025"].map((date, i) => (
+          {["Apr 2026", "May 2026", "Jun 2026", "Jul 2026"].map((date, i) => (
             <div key={date} className="flex-1 relative">
               <div className="flex items-center">
                 <div className="w-3 h-3 rounded-full bg-env z-10" />
@@ -348,7 +348,7 @@ function DisclosuresTab({ company }: { company: typeof companies[0] }) {
             <select className="text-xs border border-border rounded-lg px-2 py-1"><option>Current</option></select>
           </div>
         </div>
-        {["2024 Sustainability Report", "Annual ESG Disclosure", "Climate Risk Assessment"].map((title) => (
+        {["2026 Sustainability Report", "Annual ESG Disclosure", "Climate Risk Assessment"].map((title) => (
           <div key={title} className="flex items-center justify-between py-3 border-b border-border last:border-0">
             <div>
               <p className="text-xs font-medium">{title}</p>
@@ -356,7 +356,7 @@ function DisclosuresTab({ company }: { company: typeof companies[0] }) {
             </div>
             <div className="flex items-center gap-3">
               <ESGDots tags={["environment", "social", "governance"]} size={8} />
-              <span className="text-xs text-muted">January 8, 2024</span>
+              <span className="text-xs text-muted">March 28, 2026</span>
             </div>
           </div>
         ))}
@@ -392,7 +392,7 @@ function DisclosuresTab({ company }: { company: typeof companies[0] }) {
           {["Net Zero Pledge", "Science Based Targets", "UN Global Compact", "RE100 Commitment"].map((title) => (
             <div key={title} className="border border-border rounded-lg p-4">
               <p className="text-xs font-semibold">{title}</p>
-              <p className="text-xs text-muted mt-1">January 8, 2024</p>
+              <p className="text-xs text-muted mt-1">March 28, 2026</p>
               <p className="text-xs text-muted mt-1">Commitment to sustainability standards and frameworks.</p>
             </div>
           ))}
@@ -497,7 +497,7 @@ function FinancesTab({ company }: { company: typeof companies[0] }) {
         <div className="flex gap-4 overflow-x-auto">
           {executives.slice(0, 5).map((exec, i) => (
             <div key={i} className="shrink-0 text-center">
-              <Avatar name={exec.name} size={56} className="mx-auto mb-2" />
+              <Avatar name={exec.name} src={exec.image} size={56} className="mx-auto mb-2" />
               <p className="text-xs font-medium">{exec.name}</p>
               <p className="text-xs text-muted">{exec.title}</p>
               <p className="text-xs text-muted">Age: {exec.age}</p>
@@ -654,7 +654,7 @@ function ReviewsTab({ company }: { company: typeof companies[0] }) {
 function InsightsTab({ company }: { company: typeof companies[0] }) {
   const barData = [
     { name: company.name, values: [75, 60, 80] },
-    { name: "Ramp", values: [65, 70, 55] },
+    { name: "USC", values: [65, 70, 55] },
     { name: "Figma", values: [80, 50, 70] },
     { name: "Patagonia", values: [90, 85, 75] },
     { name: "Unilever", values: [70, 65, 60] },
@@ -776,7 +776,7 @@ function NewsTab({ company }: { company: typeof companies[0] }) {
             <div key={title} className="flex gap-4 border-b border-border pb-4 last:border-0">
               <div className="flex-1 min-w-0">
                 <h3 className="text-sm font-semibold mb-1">{title}</h3>
-                <p className="text-xs text-muted mb-1">January {8 - i * 3}, 2023</p>
+                <p className="text-xs text-muted mb-1">March {28 - i * 5}, 2026</p>
                 <p className="text-xs text-muted line-clamp-2">Exploring how artificial intelligence and sustainability metrics are transforming the way organizations approach ESG reporting and accountability.</p>
                 <button className="flex items-center gap-1 text-xs text-muted hover:text-foreground mt-2">
                   <Pencil size={12} /> Leave a comment

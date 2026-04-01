@@ -47,7 +47,7 @@ export default function SearchVoicesPage() {
           <div className="grid grid-cols-2 gap-4">
             {voices.map((voice) => (
               <div key={voice.id} className="bg-card rounded-xl border border-border p-5 flex items-start gap-4">
-                <Avatar name={voice.name} size={48} />
+                <Avatar name={voice.name} src={voice.avatar} size={48} />
                 <div className="flex-1 min-w-0">
                   <h3 className="text-sm font-semibold mb-1">{voice.name}</h3>
                   <p className="text-xs text-muted line-clamp-2 mb-3">{voice.bio}</p>

@@ -1,12 +1,12 @@
 import { Voice, Group, Post, Company, Review, Article, Executive, Comment } from "./types";
 
 export const voices: Voice[] = [
-  { id: "v1", name: "Sarah Chen", followers: 2340, avatar: "/avatars/1.jpg", bio: "ESG analyst passionate about corporate accountability and environmental transparency.", school: "University of Southern California", certifications: ["CFA", "SASB FSA"], founded: "2025", annualRevenue: "$3.8M", joinedDate: "March 20, 2026" },
-  { id: "v2", name: "Marcus Rivera", followers: 1890, avatar: "/avatars/2.jpg", bio: "Sustainability consultant specializing in renewable energy transitions.", school: "Stanford University", certifications: ["GRI Certified"], joinedDate: "January 15, 2026" },
-  { id: "v3", name: "Dr. Aisha Patel", followers: 5120, avatar: "/avatars/3.jpg", bio: "Climate scientist and advisor on corporate net-zero strategies.", school: "MIT", certifications: ["CDP Accredited"], joinedDate: "February 8, 2026" },
-  { id: "v4", name: "James Okonkwo", followers: 3210, avatar: "/avatars/4.jpg", bio: "Social impact researcher focused on supply chain ethics.", school: "Oxford University", certifications: ["SA8000 Auditor"], joinedDate: "December 1, 2025" },
-  { id: "v5", name: "Elena Vasquez", followers: 1560, avatar: "/avatars/5.jpg", bio: "Governance expert advising public companies on board diversity.", joinedDate: "March 1, 2026" },
-  { id: "v6", name: "David Kim", followers: 890, avatar: "/avatars/6.jpg", bio: "Impact investor and ESG data enthusiast.", joinedDate: "February 20, 2026" },
+  { id: "v1", name: "Stephanie TL", followers: 2340, avatar: "/headshots/stephanie.jpeg", bio: "ESG analyst passionate about corporate accountability and environmental transparency.", school: "University of Southern California", certifications: ["CFA", "SASB FSA"], founded: "2026", annualRevenue: "$3.8M", joinedDate: "March 20, 2026" },
+  { id: "v2", name: "Rianne Ke", followers: 1890, avatar: "/headshots/rianne.jpg", bio: "Sustainability consultant specializing in renewable energy transitions.", school: "Stanford University", certifications: ["GRI Certified"], joinedDate: "January 15, 2026" },
+  { id: "v3", name: "Riho Sakai", followers: 5120, avatar: "/headshots/riho.jpg", bio: "Climate scientist and advisor on corporate net-zero strategies.", school: "MIT", certifications: ["CDP Accredited"], joinedDate: "February 8, 2026" },
+  { id: "v4", name: "Henry Groome", followers: 3210, avatar: "/headshots/henry.jpeg", bio: "Social impact researcher focused on supply chain ethics.", school: "Oxford University", certifications: ["SA8000 Auditor"], joinedDate: "January 15, 2026" },
+  { id: "v5", name: "Gabriel Linero", followers: 1560, avatar: "/headshots/gabriel.jpg", bio: "AI & responsible technology lead focused on ESG data systems.", joinedDate: "March 1, 2026" },
+  { id: "v6", name: "Luw", followers: 890, avatar: "/headshots/luw.jpg", bio: "Impact investor and ESG data enthusiast.", joinedDate: "February 20, 2026" },
 ];
 
 export const groups: Group[] = [
@@ -24,7 +24,7 @@ const makeComment = (id: string, text: string): Comment => ({
   content: text,
   likes: Math.floor(Math.random() * 50),
   replies: Math.floor(Math.random() * 20),
-  date: "Feb. 24",
+  date: "Mar. 30",
 });
 
 export const posts: Post[] = [
@@ -32,7 +32,7 @@ export const posts: Post[] = [
     id: "p1",
     author: voices[0],
     group: groups[0],
-    date: "Feb. 24",
+    date: "Mar. 31",
     content: "Impatico is a non-profit organization aiming to improve transparency around company ESG policies. By centralizing ESG data from multiple sources, we can help stakeholders make better-informed decisions about corporate sustainability practices.",
     esgTags: ["environment", "social"],
     likes: 24,
@@ -46,7 +46,7 @@ export const posts: Post[] = [
     id: "p2",
     author: voices[1],
     group: groups[1],
-    date: "Feb. 24",
+    date: "Mar. 29",
     content: "The latest ISSB standards are reshaping how companies report sustainability data. This shift toward standardized disclosure frameworks will significantly improve comparability across industries and geographies.",
     images: ["/images/canyon.jpg", "/images/tech.jpg"],
     esgTags: ["environment", "governance"],
@@ -62,7 +62,7 @@ export const posts: Post[] = [
     id: "p3",
     author: voices[2],
     group: groups[2],
-    date: "Feb. 24",
+    date: "Mar. 28",
     content: "New research shows that companies with strong ESG performance consistently outperform peers on risk-adjusted returns over 5+ year horizons. The data is becoming increasingly clear — sustainability and profitability are not at odds.",
     images: ["/images/canyon.jpg", "/images/tech.jpg"],
     esgTags: ["environment", "social", "governance"],
@@ -75,7 +75,7 @@ export const posts: Post[] = [
   {
     id: "p4",
     author: voices[3],
-    date: "Feb. 24",
+    date: "Mar. 27",
     content: "Supply chain transparency is no longer optional. With new EU due diligence directives coming into effect, companies need to map their entire value chain and identify human rights risks at every tier.",
     esgTags: ["social", "governance"],
     likes: 38,
@@ -109,18 +109,19 @@ export const companies: Company[] = [
     reviewCount: 200,
   },
   {
-    id: "ramp",
-    name: "Ramp",
-    logo: "ramp",
-    industry: "Financial Services",
-    headquarters: "New York, NY",
-    founded: "2019",
-    annualRevenue: "$300M",
-    employees: "800",
-    type: "Private",
-    size: "Growth",
-    mission: "Ramp is the finance automation platform designed to save businesses time and money through corporate cards and expense management.",
+    id: "usc",
+    name: "USC",
+    logo: "usc",
+    industry: "Higher Education",
+    headquarters: "Los Angeles, CA",
+    founded: "1880",
+    annualRevenue: "$7.2B",
+    employees: "21000",
+    type: "Non-Profit",
+    size: "Enterprise",
+    mission: "The University of Southern California is a leading private research university, committed to developing innovative solutions to global challenges through education, research, and community engagement.",
     bannerImage: "/banners/canyon.jpg",
+    esgStatement: "USC is dedicated to sustainability across its campus operations, research initiatives, and community partnerships, working toward carbon neutrality and equitable access to education.",
     averageRating: 4.5,
     reviewCount: 340,
   },
@@ -191,27 +192,27 @@ export const companies: Company[] = [
 ];
 
 export const reviews: Review[] = [
-  { id: "r1", rating: 5, text: "Impatico has transformed how our team approaches ESG research. The centralized data makes it incredibly easy to compare companies and track sustainability metrics across our portfolio.", author: "Alexandra M.", date: "January 8, 2024", topics: ["environment", "governance"] },
-  { id: "r2", rating: 5, text: "As an ESG analyst, I find Impatico indispensable. The platform's ability to aggregate data from multiple rating agencies into a single dashboard saves hours of manual work.", author: "Robert T.", date: "January 5, 2024", topics: ["environment", "social"] },
-  { id: "r3", rating: 4, text: "Great platform for staying updated on corporate sustainability initiatives. The community features add valuable peer perspectives that you can't get from data alone.", author: "Priya S.", date: "December 28, 2023", topics: ["social"] },
-  { id: "r4", rating: 4, text: "Impatico is a company that truly respects both its employees and the environment. Their transparency practices set a new standard for the industry.", author: "Michael L.", date: "December 15, 2023", topics: ["environment", "social", "governance"] },
-  { id: "r5", rating: 5, text: "The ESG strategy comparison tools are exceptional. Being able to benchmark companies against industry peers with verified data is exactly what institutional investors need.", author: "Jennifer K.", date: "November 30, 2023", topics: ["governance"] },
-  { id: "r6", rating: 3, text: "Solid platform with a promising approach. Coverage of smaller companies is still growing, but the depth of analysis for larger firms is impressive.", author: "Daniel W.", date: "November 20, 2023", topics: ["environment"] },
+  { id: "r1", rating: 5, text: "Impatico has transformed how our team approaches ESG research. The centralized data makes it incredibly easy to compare companies and track sustainability metrics across our portfolio.", author: "Alexandra M.", date: "March 28, 2026", topics: ["environment", "governance"] },
+  { id: "r2", rating: 5, text: "As an ESG analyst, I find Impatico indispensable. The platform's ability to aggregate data from multiple rating agencies into a single dashboard saves hours of manual work.", author: "Robert T.", date: "March 25, 2026", topics: ["environment", "social"] },
+  { id: "r3", rating: 4, text: "Great platform for staying updated on corporate sustainability initiatives. The community features add valuable peer perspectives that you can't get from data alone.", author: "Priya S.", date: "March 18, 2026", topics: ["social"] },
+  { id: "r4", rating: 4, text: "Impatico is a company that truly respects both its employees and the environment. Their transparency practices set a new standard for the industry.", author: "Michael L.", date: "March 10, 2026", topics: ["environment", "social", "governance"] },
+  { id: "r5", rating: 5, text: "The ESG strategy comparison tools are exceptional. Being able to benchmark companies against industry peers with verified data is exactly what institutional investors need.", author: "Jennifer K.", date: "February 28, 2026", topics: ["governance"] },
+  { id: "r6", rating: 3, text: "Solid platform with a promising approach. Coverage of smaller companies is still growing, but the depth of analysis for larger firms is impressive.", author: "Daniel W.", date: "February 15, 2026", topics: ["environment"] },
 ];
 
 export const articles: Article[] = [
-  { id: "a1", title: "SEC Finalizes Climate Disclosure Rules for Public Companies", summary: "The Securities and Exchange Commission has adopted landmark rules requiring public companies to disclose climate-related risks and greenhouse gas emissions in their annual reports.", date: "January 8, 2024", source: "Reuters" },
-  { id: "a2", title: "Global ESG Assets Projected to Reach $40 Trillion by 2030", summary: "A new report from Bloomberg Intelligence projects that global ESG assets under management will surpass $40 trillion by 2030, driven by regulatory mandates and investor demand.", date: "January 5, 2024", source: "Bloomberg" },
-  { id: "a3", title: "EU Corporate Sustainability Due Diligence Directive Takes Effect", summary: "The European Union's CSDDD officially comes into force, requiring large companies to identify and mitigate human rights and environmental impacts across their value chains.", date: "December 20, 2023", source: "Financial Times" },
+  { id: "a1", title: "SEC Finalizes Climate Disclosure Rules for Public Companies", summary: "The Securities and Exchange Commission has adopted landmark rules requiring public companies to disclose climate-related risks and greenhouse gas emissions in their annual reports.", date: "March 30, 2026", source: "Reuters" },
+  { id: "a2", title: "Global ESG Assets Projected to Reach $40 Trillion by 2030", summary: "A new report from Bloomberg Intelligence projects that global ESG assets under management will surpass $40 trillion by 2030, driven by regulatory mandates and investor demand.", date: "March 22, 2026", source: "Bloomberg" },
+  { id: "a3", title: "EU Corporate Sustainability Due Diligence Directive Takes Effect", summary: "The European Union's CSDDD officially comes into force, requiring large companies to identify and mitigate human rights and environmental impacts across their value chains.", date: "March 15, 2026", source: "Financial Times" },
 ];
 
 export const executives: Executive[] = [
-  { name: "Welela Makonnen", title: "CEO & Founder", age: 31, image: "/executives/1.jpg" },
-  { name: "Austin Edwards", title: "CTO", age: 28, image: "/executives/2.jpg" },
-  { name: "Gabriel Linero", title: "AI Lead", age: 27, image: "/executives/3.jpg" },
-  { name: "Maya Johnson", title: "Head of ESG", age: 35, image: "/executives/4.jpg" },
-  { name: "Raj Patel", title: "VP Operations", age: 33, image: "/executives/5.jpg" },
-  { name: "Lisa Chang", title: "Head of Design", age: 30, image: "/executives/6.jpg" },
+  { name: "Stephanie TL", title: "CEO & Founder", age: 31, image: "/headshots/stephanie.jpeg" },
+  { name: "Rianne Ke", title: "CTO", age: 28, image: "/headshots/rianne.jpg" },
+  { name: "Gabriel Linero", title: "AI Lead", age: 27, image: "/headshots/gabriel.jpg" },
+  { name: "Henry Groome", title: "Head of ESG", age: 35, image: "/headshots/henry.jpeg" },
+  { name: "Riho Sakai", title: "VP Operations", age: 33, image: "/headshots/riho.jpg" },
+  { name: "Luw", title: "Head of Design", age: 30, image: "/headshots/luw.jpg" },
 ];
 
 export const trendingTopics = ["Environment", "AI", "Volunteering", "Reporting"];

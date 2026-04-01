@@ -16,7 +16,7 @@ export function PostCard({ post, expanded = false }: { post: Post; expanded?: bo
       {/* Author header */}
       <div className="flex items-start justify-between mb-3">
         <div className="flex items-center gap-3">
-          <Avatar name={post.author.name} size={40} />
+          <Avatar name={post.author.name} src={post.author.avatar} size={40} />
           <div>
             <div className="flex items-center gap-2">
               <Link href={`/voice/${post.author.id}`} className="text-sm font-semibold hover:underline">
@@ -110,7 +110,7 @@ export function PostCard({ post, expanded = false }: { post: Post; expanded?: bo
           {post.comments.map((comment) => (
             <div key={comment.id} className="ml-4 pl-4 border-l-2 border-border">
               <div className="flex items-center gap-2 mb-1">
-                <Avatar name={comment.author.name} size={24} />
+                <Avatar name={comment.author.name} src={comment.author.avatar} size={24} />
                 <span className="text-xs font-medium">{comment.author.name}</span>
               </div>
               <p className="text-xs leading-relaxed text-muted ml-8">{comment.content}</p>
