@@ -1,11 +1,12 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight, BarChart3, MessageCircle, Layers, Shield, Users, Building,
   Globe, Search, TrendingUp, CheckCircle, ChevronRight, Sparkles,
-  BookOpen, Target, Eye, Lightbulb, Network, Database
+  BookOpen, Target, Eye, Lightbulb, Network, Database, Heart
 } from "lucide-react";
 import { Logo } from "@/components/Logo";
 
@@ -321,8 +322,10 @@ function PillarsSection() {
   );
 }
 
-/* ─────────── HOW IT WORKS ─────────── */
+/* ─────────── HOW IT WORKS (Interactive) ─────────── */
 function HowItWorksSection() {
+  const [activeStep, setActiveStep] = useState(0);
+
   const steps = [
     { step: "01", icon: Database, title: "AI Aggregates Data", description: "Our AI ingests publicly available ESG data from sustainability reports, certifications, ratings, pledges, and news sources across thousands of companies." },
     { step: "02", icon: Layers, title: "Profiles Are Generated", description: "Structured company profiles are created with dashboards summarizing sustainability performance across environmental, social, and governance dimensions." },
@@ -331,45 +334,414 @@ function HowItWorksSection() {
   ];
 
   return (
-    <section id="how-it-works" className="relative py-24 overflow-hidden">
-      {/* Background image with overlay */}
-      <div className="absolute inset-0">
-        <Image src="/landing/solar-panels.jpg" alt="" fill className="object-cover" />
-        <div className="absolute inset-0 bg-background/95" />
-      </div>
-
-      <div className="max-w-6xl mx-auto px-6 relative z-10">
-        <div className="text-center mb-16">
+    <section id="how-it-works" className="py-28 bg-card border-y border-border overflow-hidden">
+      <div className="max-w-6xl mx-auto px-6">
+        <div className="text-center mb-20">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">How Impatico Works</h2>
           <p className="text-muted max-w-xl mx-auto text-lg">
-            From raw data to community accountability in four steps.
+            From raw data to community accountability — see the platform in action.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-4 gap-6">
-          {steps.map((step, i) => {
-            const Icon = step.icon;
-            return (
-              <div key={step.step} className="relative">
-                {i < 3 && (
-                  <div className="hidden md:block absolute top-10 left-[calc(100%_-_12px)] w-[calc(100%_-_44px)] h-0.5 bg-accent z-0">
-                    <ChevronRight size={14} className="absolute -right-2 -top-[5px] text-accent" />
+        <div className="flex flex-col md:flex-row gap-10">
+          {/* Left: Step selector */}
+          <div className="md:w-[340px] shrink-0">
+            <div className="relative">
+              {/* Vertical progress line */}
+              <div className="absolute left-[19px] top-0 bottom-0 w-0.5 bg-border" />
+              <div
+                className="absolute left-[19px] top-0 w-0.5 bg-env transition-all duration-500 ease-out"
+                style={{ height: `${(activeStep / (steps.length - 1)) * 100}%` }}
+              />
+
+              <div className="space-y-2">
+                {steps.map((step, i) => {
+                  const Icon = step.icon;
+                  const isActive = i === activeStep;
+                  return (
+                    <button
+                      key={step.step}
+                      onClick={() => setActiveStep(i)}
+                      className={`relative w-full text-left pl-14 pr-4 py-5 rounded-xl transition-all duration-300 ${
+                        isActive ? "bg-background shadow-md border border-border" : "hover:bg-background/50"
+                      }`}
+                    >
+                      {/* Step dot */}
+                      <div className={`absolute left-2.5 top-6 w-[22px] h-[22px] rounded-full border-2 flex items-center justify-center transition-all duration-300 ${
+                        isActive
+                          ? "border-env bg-env animate-pulse-glow"
+                          : i < activeStep
+                            ? "border-env bg-env"
+                            : "border-border bg-card"
+                      }`}>
+                        {(isActive || i < activeStep) && (
+                          <CheckCircle size={12} className="text-white" />
+                        )}
+                      </div>
+
+                      <div className="flex items-center gap-3 mb-1">
+                        <span className={`text-xs font-bold ${isActive ? "text-env" : "text-muted"}`}>{step.step}</span>
+                        <h3 className={`text-sm font-bold ${isActive ? "text-foreground" : "text-muted"}`}>{step.title}</h3>
+                      </div>
+                      {isActive && (
+                        <p className="text-xs text-muted leading-relaxed animate-fade-in-up">
+                          {step.description}
+                        </p>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          {/* Right: Visual display */}
+          <div className="flex-1 min-w-0">
+            <div className="bg-background rounded-2xl border border-border overflow-hidden shadow-xl">
+              {/* Mock browser chrome */}
+              <div className="bg-gray-50 border-b border-border px-4 py-2.5 flex items-center gap-2">
+                <div className="flex gap-1.5">
+                  <div className="w-2.5 h-2.5 rounded-full bg-red-400" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-yellow-400" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-green-400" />
+                </div>
+                <div className="flex-1 flex justify-center">
+                  <div className="bg-white rounded-md px-4 py-0.5 text-xs text-muted border border-border">
+                    app.impatico.org
                   </div>
-                )}
-                <div className="bg-card rounded-2xl border border-border p-6 relative z-10 hover:shadow-lg transition-shadow">
-                  <span className="text-3xl font-bold text-accent">{step.step}</span>
-                  <div className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-emerald-50 ml-3 mb-4">
-                    <Icon size={20} className="text-env" />
-                  </div>
-                  <h3 className="text-sm font-bold mb-2">{step.title}</h3>
-                  <p className="text-xs text-muted leading-relaxed">{step.description}</p>
                 </div>
               </div>
-            );
-          })}
+
+              {/* Step visuals */}
+              <div className="p-6 min-h-[420px]">
+                {activeStep === 0 && <StepDataAggregation />}
+                {activeStep === 1 && <StepProfileGenerated />}
+                {activeStep === 2 && <StepVerification />}
+                {activeStep === 3 && <StepCommunity />}
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
+  );
+}
+
+/* ── Step 1: Data Aggregation Visual ── */
+function StepDataAggregation() {
+  const sources = [
+    { name: "Sustainability Reports", count: "12,400+", color: "bg-env" },
+    { name: "ESG Ratings", count: "8,200+", color: "bg-social" },
+    { name: "Certifications", count: "3,100+", color: "bg-gov" },
+    { name: "Financial Disclosures", count: "6,800+", color: "bg-env" },
+    { name: "News & Pledges", count: "22,000+", color: "bg-social" },
+  ];
+
+  return (
+    <div className="space-y-5">
+      {/* Animated header */}
+      <div className="flex items-center gap-3 animate-fade-in-up">
+        <div className="w-8 h-8 rounded-lg bg-env/10 flex items-center justify-center">
+          <Database size={16} className="text-env" />
+        </div>
+        <div>
+          <p className="text-sm font-semibold">AI Data Pipeline</p>
+          <p className="text-xs text-muted">Processing data from global sources in real-time</p>
+        </div>
+        <div className="ml-auto flex items-center gap-1.5">
+          <div className="w-2 h-2 rounded-full bg-env animate-pulse" />
+          <span className="text-xs text-env font-medium">Live</span>
+        </div>
+      </div>
+
+      {/* Data sources with animated bars */}
+      <div className="bg-card rounded-xl border border-border p-5">
+        <p className="text-xs font-semibold text-muted mb-4">Data Sources Ingested</p>
+        <div className="space-y-3">
+          {sources.map((src, i) => (
+            <div key={src.name} className={`flex items-center gap-3 animate-fade-in-up delay-${(i + 1) * 100}`} style={{ animationDelay: `${i * 0.12}s` }}>
+              <span className="text-xs w-36 shrink-0">{src.name}</span>
+              <div className="flex-1 bg-gray-100 rounded-full h-2.5 overflow-hidden">
+                <div
+                  className={`h-full rounded-full ${src.color} animate-grow-bar`}
+                  style={{ width: `${65 + i * 7}%`, animationDelay: `${0.3 + i * 0.15}s` }}
+                />
+              </div>
+              <span className="text-xs font-bold w-16 text-right animate-count-up" style={{ animationDelay: `${0.6 + i * 0.15}s` }}>
+                {src.count}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Animated flow indicators */}
+      <div className="grid grid-cols-3 gap-3">
+        {[
+          { label: "Companies Tracked", value: "4,200+", icon: Building },
+          { label: "Data Points / Day", value: "52K", icon: TrendingUp },
+          { label: "Languages Supported", value: "12", icon: Globe },
+        ].map((stat, i) => {
+          const Icon = stat.icon;
+          return (
+            <div key={stat.label} className="bg-card rounded-xl border border-border p-4 text-center animate-scale-in" style={{ animationDelay: `${0.5 + i * 0.15}s` }}>
+              <Icon size={16} className="text-env mx-auto mb-2" />
+              <p className="text-lg font-bold">{stat.value}</p>
+              <p className="text-xs text-muted">{stat.label}</p>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+/* ── Step 2: Profile Generated Visual ── */
+function StepProfileGenerated() {
+  return (
+    <div className="space-y-5">
+      {/* Mini company profile */}
+      <div className="bg-card rounded-xl border border-border overflow-hidden animate-fade-in-up">
+        <div className="h-20 bg-gradient-to-br from-amber-200 to-emerald-200" />
+        <div className="p-4">
+          <div className="flex items-center justify-between mb-3">
+            <div className="flex items-center gap-2">
+              <div className="flex items-center gap-0.5">
+                <svg width={10} height={10} viewBox="0 0 20 20"><polygon points="10,2 18,18 2,18" fill="#D97706" /></svg>
+                <svg width={10} height={10} viewBox="0 0 20 20"><circle cx="10" cy="5" r="4.5" fill="#0E6B4F" /><circle cx="5" cy="10" r="4.5" fill="#0E6B4F" /><circle cx="15" cy="10" r="4.5" fill="#0E6B4F" /><circle cx="10" cy="15" r="4.5" fill="#0E6B4F" /></svg>
+                <svg width={10} height={10} viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="#3B5FA0" /></svg>
+              </div>
+              <span className="text-sm font-bold">Impatico</span>
+              <span className="text-xs text-muted">Software &middot; Los Angeles, CA</span>
+            </div>
+            <span className="px-2 py-0.5 text-xs font-medium bg-emerald-50 text-env rounded-full border border-emerald-200">Verified</span>
+          </div>
+
+          {/* Mini tab bar */}
+          <div className="flex gap-0 mb-4 border-b border-border">
+            {["Summary", "ESG Strategy", "Disclosures", "Reviews"].map((tab, i) => (
+              <span key={tab} className={`px-3 py-1.5 text-xs border-b-2 ${i === 0 ? "border-env text-foreground font-medium" : "border-transparent text-muted"}`}>
+                {tab}
+              </span>
+            ))}
+          </div>
+
+          {/* Mini overview data */}
+          <div className="grid grid-cols-4 gap-3 text-xs mb-4">
+            {[
+              { label: "Industry", value: "Software" },
+              { label: "Founded", value: "2025" },
+              { label: "Revenue", value: "$3M" },
+              { label: "Employees", value: "25" },
+            ].map((d, i) => (
+              <div key={d.label} className="animate-count-up" style={{ animationDelay: `${0.3 + i * 0.1}s` }}>
+                <span className="text-muted">{d.label}</span>
+                <p className="font-semibold mt-0.5">{d.value}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* ESG Score chart */}
+      <div className="bg-card rounded-xl border border-border p-5 animate-fade-in-up delay-200" style={{ animationDelay: "0.25s" }}>
+        <div className="flex items-center justify-between mb-4">
+          <p className="text-xs font-semibold">ESG Performance Score</p>
+          <span className="text-xs text-muted">Transparency: 87/100</span>
+        </div>
+        <div className="flex items-end gap-2 h-32">
+          {[
+            { label: "E", values: [65, 72, 80, 87], color: "bg-env" },
+            { label: "S", values: [50, 58, 68, 75], color: "bg-social" },
+            { label: "G", values: [70, 74, 78, 82], color: "bg-gov" },
+          ].map((pillar) => (
+            <div key={pillar.label} className="flex-1 flex items-end gap-0.5">
+              {pillar.values.map((val, j) => (
+                <div
+                  key={j}
+                  className={`flex-1 rounded-t ${pillar.color} ${j === pillar.values.length - 1 ? "opacity-100" : "opacity-30"} animate-grow-bar`}
+                  style={{
+                    height: `${val * 1.2}px`,
+                    animationDelay: `${0.4 + j * 0.12}s`,
+                  }}
+                />
+              ))}
+            </div>
+          ))}
+        </div>
+        <div className="flex gap-2 mt-2">
+          {["Environmental", "Social", "Governance"].map((l, i) => (
+            <div key={l} className="flex-1 text-center">
+              <span className="text-xs text-muted">{l}</span>
+            </div>
+          ))}
+        </div>
+        <div className="flex items-center justify-center gap-4 mt-3 pt-3 border-t border-border">
+          {["2023", "2024", "2025", "2026"].map((yr, i) => (
+            <span key={yr} className={`text-xs ${i === 3 ? "font-bold text-foreground" : "text-muted"}`}>{yr}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ── Step 3: Verification Visual ── */
+function StepVerification() {
+  const verifications = [
+    { org: "Deloitte", type: "Third-Party Assurance", status: "Verified", delay: "0.2s" },
+    { org: "GRI Standards", type: "Framework Alignment", status: "Confirmed", delay: "0.4s" },
+    { org: "Science Based Targets", type: "Pledge Validation", status: "Verified", delay: "0.6s" },
+    { org: "CDP", type: "Climate Disclosure", status: "Pending", delay: "0.8s" },
+  ];
+
+  return (
+    <div className="space-y-5">
+      {/* Transparency badge area */}
+      <div className="bg-card rounded-xl border border-border p-5 animate-fade-in-up">
+        <div className="flex items-center justify-between mb-4">
+          <p className="text-xs font-semibold">Transparency Score</p>
+          <div className="flex items-center gap-1.5">
+            <Shield size={14} className="text-gov" />
+            <span className="text-sm font-bold text-gov">Gold</span>
+          </div>
+        </div>
+
+        {/* Badge progress */}
+        <div className="flex items-center gap-3 mb-5">
+          {["Bronze", "Silver", "Gold", "Platinum"].map((badge, i) => (
+            <div key={badge} className="flex-1 text-center animate-scale-in" style={{ animationDelay: `${0.2 + i * 0.15}s` }}>
+              <div className={`w-10 h-10 rounded-full mx-auto mb-1 flex items-center justify-center ${
+                i <= 2 ? "bg-gov/10" : "bg-gray-100"
+              }`}>
+                <Shield size={18} className={i <= 2 ? "text-gov" : "text-gray-300"} />
+              </div>
+              <span className={`text-xs ${i === 2 ? "font-bold text-gov" : "text-muted"}`}>{badge}</span>
+            </div>
+          ))}
+        </div>
+
+        {/* Criteria checklist */}
+        <div className="grid grid-cols-2 gap-2">
+          {["Public ESG report", "Third-party assurance", "TCFD alignment", "GRI compliance", "Science-based targets", "Stakeholder engagement"].map((item, i) => (
+            <div
+              key={item}
+              className="flex items-center gap-2 text-xs animate-fade-in-up"
+              style={{ animationDelay: `${0.5 + i * 0.1}s` }}
+            >
+              <div className={`w-4 h-4 rounded-full flex items-center justify-center ${i < 5 ? "bg-env" : "bg-gray-200"}`}>
+                {i < 5 && <CheckCircle size={10} className="text-white" />}
+              </div>
+              <span className={i < 5 ? "" : "text-muted"}>{item}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Verification feed */}
+      <div className="bg-card rounded-xl border border-border p-5 animate-fade-in-up delay-300" style={{ animationDelay: "0.35s" }}>
+        <p className="text-xs font-semibold mb-3">Verification Activity</p>
+        <div className="space-y-3">
+          {verifications.map((v) => (
+            <div
+              key={v.org}
+              className="flex items-center gap-3 py-2 border-b border-border last:border-0 animate-slide-in-right"
+              style={{ animationDelay: v.delay }}
+            >
+              <div className="w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center shrink-0">
+                <Shield size={14} className="text-env" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="text-xs font-semibold">{v.org}</p>
+                <p className="text-xs text-muted">{v.type}</p>
+              </div>
+              <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${
+                v.status === "Verified" ? "bg-emerald-50 text-env" :
+                v.status === "Confirmed" ? "bg-blue-50 text-social" :
+                "bg-amber-50 text-gov"
+              }`}>
+                {v.status}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ── Step 4: Community Engagement Visual ── */
+function StepCommunity() {
+  return (
+    <div className="space-y-5">
+      {/* Mini feed post */}
+      <div className="bg-card rounded-xl border border-border p-4 animate-fade-in-up">
+        <div className="flex items-center gap-2.5 mb-3">
+          <div className="w-8 h-8 rounded-full bg-emerald-200 flex items-center justify-center text-xs font-bold text-emerald-800">ST</div>
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-semibold">Stephanie TL</span>
+              <span className="text-xs text-muted">in</span>
+              <span className="text-xs text-social">Climate Action Network</span>
+            </div>
+            <span className="text-xs text-muted">Mar. 31</span>
+          </div>
+          <span className="ml-auto px-2 py-0.5 text-xs border border-border rounded-full">Follow</span>
+        </div>
+        <p className="text-xs leading-relaxed mb-3">
+          New ISSB standards are reshaping sustainability reporting. The shift toward standardized frameworks will significantly improve comparability across industries.
+        </p>
+        <div className="flex items-center gap-3">
+          <div className="flex gap-1">
+            <div className="w-2.5 h-2.5 rounded-sm bg-env" />
+            <div className="w-2.5 h-2.5 rounded-sm bg-gov" />
+          </div>
+          <span className="text-xs text-muted flex items-center gap-1"><Heart size={10} /> 42</span>
+          <span className="text-xs text-muted flex items-center gap-1"><MessageCircle size={10} /> 15</span>
+        </div>
+      </div>
+
+      {/* Reviews snapshot */}
+      <div className="bg-card rounded-xl border border-border p-4 animate-fade-in-up delay-200" style={{ animationDelay: "0.2s" }}>
+        <div className="flex items-center justify-between mb-3">
+          <p className="text-xs font-semibold">Community Reviews</p>
+          <div className="flex items-center gap-1">
+            {[1,2,3,4,5].map(s => (
+              <svg key={s} width="12" height="12" viewBox="0 0 24 24" fill={s <= 4 ? "#D97706" : "#E2E8F0"}>
+                <polygon points="12,2 15,9 22,9 17,14 19,21 12,17 5,21 7,14 2,9 9,9" />
+              </svg>
+            ))}
+            <span className="text-xs font-bold ml-1">4.2</span>
+          </div>
+        </div>
+        <div className="space-y-2">
+          {[
+            { author: "Alexandra M.", text: "Impatico has transformed how our team approaches ESG research..." },
+            { author: "Robert T.", text: "The platform\u2019s ability to aggregate data from multiple sources is exceptional..." },
+          ].map((review, i) => (
+            <div key={review.author} className="bg-background rounded-lg p-3 animate-slide-in-left" style={{ animationDelay: `${0.4 + i * 0.15}s` }}>
+              <p className="text-xs text-muted italic mb-1">&ldquo;{review.text}&rdquo;</p>
+              <p className="text-xs font-medium">{review.author}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Active groups */}
+      <div className="grid grid-cols-3 gap-3">
+        {[
+          { name: "Climate Action", members: "1.2K", trend: "+12%" },
+          { name: "ESG Analytics", members: "890", trend: "+8%" },
+          { name: "Responsible Investing", members: "2.1K", trend: "+15%" },
+        ].map((group, i) => (
+          <div key={group.name} className="bg-card rounded-xl border border-border p-3 text-center animate-scale-in" style={{ animationDelay: `${0.6 + i * 0.12}s` }}>
+            <p className="text-xs font-semibold mb-0.5">{group.name}</p>
+            <p className="text-sm font-bold">{group.members}</p>
+            <p className="text-xs text-env font-medium">{group.trend}</p>
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }
 
