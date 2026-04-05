@@ -189,6 +189,26 @@ export const companies: Company[] = [
     averageRating: 3.4,
     reviewCount: 2100,
   },
+  {
+    id: "walmart",
+    name: "Walmart",
+    logo: "walmart",
+    ticker: "WMT",
+    stockPrice: "$98.45",
+    industry: "Retail & Consumer Goods",
+    headquarters: "Bentonville, AR",
+    founded: "1962",
+    annualRevenue: "$681B",
+    employees: "2100000",
+    type: "Public",
+    size: "Enterprise",
+    mission: "Walmart helps people around the world save money and live better — anytime and anywhere — in retail stores and through eCommerce. We serve approximately 270 million customers weekly across 10,750+ stores in 19 countries.",
+    bannerImage: "/banners/canyon.jpg",
+    esgStatement: "Walmart is committed to creating shared value for our associates, customers, and communities while operating responsibly. Our ESG strategy encompasses regenerating natural resources, creating opportunity for associates, strengthening community resilience, and upholding ethical governance across our global operations.",
+    transparencyScore: 82,
+    averageRating: 3.8,
+    reviewCount: 3400,
+  },
 ];
 
 export const reviews: Review[] = [
@@ -213,6 +233,41 @@ export const executives: Executive[] = [
   { name: "Henry Groome", title: "Head of ESG", age: 35, image: "/headshots/henry.jpeg" },
   { name: "Riho Sakai", title: "VP Operations", age: 33, image: "/headshots/riho.jpg" },
   { name: "Luw", title: "Head of Design", age: 30, image: "/headshots/luw.jpg" },
+];
+
+/* ─────────── WALMART-SPECIFIC DATA ─────────── */
+
+export const walmartExecutives: Executive[] = [
+  { name: "John Furner", title: "President & CEO", age: 50, image: "/headshots/walmart/john-furner.jpg" },
+  { name: "Gregory B. Penner", title: "Chairman of the Board", age: 55, image: "/headshots/walmart/gregory-penner.jpg" },
+  { name: "Randall Stephenson", title: "Lead Independent Director", age: 66, image: "/headshots/walmart/randall-stephenson.jpg" },
+  { name: "Sarah Friar", title: "Director — CFO, OpenAI", age: 52, image: "/headshots/walmart/sarah-friar.jpg" },
+  { name: "Marissa A. Mayer", title: "Director — CEO, Dazzle AI", age: 51, image: "/headshots/walmart/marissa-mayer.jpg" },
+  { name: "Cesar Conde", title: "Director — Chairman, NBCUniversal News", age: 52, image: "/headshots/walmart/cesar-conde.jpg" },
+  { name: "Timothy P. Flynn", title: "Director — Retired CEO, KPMG", age: 68, image: "/headshots/walmart/timothy-flynn.jpg" },
+  { name: "Carla A. Harris", title: "Director — Senior Advisor, Morgan Stanley", age: 63, image: "/headshots/walmart/carla-harris.jpg" },
+  { name: "Tom Horton", title: "Director — Retired CEO, American Airlines", age: 64, image: "/headshots/walmart/tom-horton.jpg" },
+  { name: "Brian Niccol", title: "Director — CEO, Starbucks", age: 51, image: "/headshots/walmart/brian-niccol.jpg" },
+  { name: "Shishir Mehrotra", title: "Director — CEO, Superhuman", age: 47, image: "/headshots/walmart/shishir-mehrotra.jpg" },
+  { name: "Bob Moritz", title: "Director — Former Chair, PwC", age: 62, image: "/headshots/walmart/bob-moritz.jpg" },
+  { name: "Doug McMillon", title: "Former President & CEO", age: 58, image: "/headshots/walmart/doug-mcmillon.jpg" },
+  { name: "Steuart Walton", title: "Director — Founder, RZC Investments", age: 40, image: "/headshots/walmart/steuart-walton.jpg" },
+];
+
+export const walmartReviews: Review[] = [
+  { id: "wr1", rating: 4, text: "Walmart's Project Gigaton initiative is genuinely impressive — surpassing 1 billion metric tons of supplier emissions reductions ahead of schedule shows real commitment to scope 3 accountability.", author: "Maria C.", date: "March 30, 2026", topics: ["environment"] },
+  { id: "wr2", rating: 5, text: "The $2 billion in annual charitable giving through Walmart.org, combined with 855 million pounds of food donated, makes Walmart one of the most impactful corporate philanthropists globally.", author: "James R.", date: "March 25, 2026", topics: ["social"] },
+  { id: "wr3", rating: 3, text: "Board diversity still needs improvement — 25% women and 17% racial/ethnic diversity at the board level falls below peers. The governance structure is solid but representation matters.", author: "Aisha K.", date: "March 18, 2026", topics: ["governance"] },
+  { id: "wr4", rating: 4, text: "The investment in associate development is noteworthy — $803M toward training, 90% of roles not requiring degrees, and 75% of management promoted from hourly positions.", author: "David L.", date: "March 10, 2026", topics: ["social"] },
+  { id: "wr5", rating: 4, text: "Strong environmental targets but honest about falling short on some — the transparency about likely missing the 2025 Scope 1&2 reduction target is refreshing compared to competitors who quietly move goalposts.", author: "Elena V.", date: "February 28, 2026", topics: ["environment", "governance"] },
+  { id: "wr6", rating: 3, text: "43.3 million acres in sustainable management is impressive, but the overall Scope 1&2 emissions actually increased 1.1% year-over-year. The growth vs. sustainability tension is real.", author: "Thomas W.", date: "February 15, 2026", topics: ["environment"] },
+];
+
+export const walmartArticles: Article[] = [
+  { id: "wa1", title: "Walmart's Project Gigaton Surpasses 1 Billion Metric Tons of Emissions Reductions", summary: "Walmart announced its flagship supplier sustainability program achieved its ambitious target six years ahead of schedule, with cumulative reductions reaching 1.19 billion metric tons.", date: "March 28, 2026", source: "Reuters" },
+  { id: "wa2", title: "Walmart Invests $803M in Associate Training as Part of $1B Commitment", summary: "The retail giant's Live Better U program and Walmart Academy continue expanding, with 41,700 new enrollments and 3.56 million academy participants since launch.", date: "March 20, 2026", source: "Wall Street Journal" },
+  { id: "wa3", title: "Walmart's FY2025 ESG Report Reveals Progress and Challenges on Climate Goals", summary: "While 48.5% renewable energy puts Walmart near its 2025 target, the company acknowledged Scope 1&2 emissions rose slightly as operations expanded globally.", date: "March 12, 2026", source: "Bloomberg" },
+  { id: "wa4", title: "Walmart Foundation Commits $82.3M to Smallholder Farmer Programs", summary: "New grants target India's agricultural sector, reaching 700,000 of a planned 1 million smallholder farmers by 2028 through the Vriddhi Supplier Development Program.", date: "February 25, 2026", source: "Financial Times" },
 ];
 
 export const trendingTopics = ["Environment", "AI", "Volunteering", "Reporting"];

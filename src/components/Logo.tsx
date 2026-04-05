@@ -54,6 +54,22 @@ export function CompanyLogo({ company, size = 24 }: { company: string; size?: nu
           </svg>
         </div>
       );
+    case "walmart":
+      return (
+        <div className="flex items-center justify-center" style={{ width: size, height: size }}>
+          <svg width={size * 0.9} height={size * 0.9} viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="12" fill="#0071CE" />
+            <g fill="#FFC220" transform="translate(12,12)">
+              <ellipse cx="0" cy="-5" rx="1.4" ry="4" />
+              <ellipse cx="0" cy="5" rx="1.4" ry="4" />
+              <ellipse cx="-4.3" cy="-2.5" rx="1.4" ry="4" transform="rotate(60)" />
+              <ellipse cx="4.3" cy="-2.5" rx="1.4" ry="4" transform="rotate(-60)" />
+              <ellipse cx="-4.3" cy="2.5" rx="1.4" ry="4" transform="rotate(-60)" />
+              <ellipse cx="4.3" cy="2.5" rx="1.4" ry="4" transform="rotate(60)" />
+            </g>
+          </svg>
+        </div>
+      );
     case "figma":
       return (
         <div className="flex items-center justify-center" style={{ width: size, height: size }}>

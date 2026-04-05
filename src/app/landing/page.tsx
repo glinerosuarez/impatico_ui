@@ -808,45 +808,412 @@ function StakeholdersSection() {
   );
 }
 
-/* ─────────── FEATURES GRID ─────────── */
+/* ─────────── FEATURES (Interactive) ─────────── */
 function FeaturesGrid() {
+  const [activeFeature, setActiveFeature] = useState(0);
+
   const features = [
-    { icon: BarChart3, title: "ESG Report Cards", description: "AI-generated sustainability report cards with verified data from multiple sources." },
-    { icon: Search, title: "Smart Search", description: "AI-powered search across companies, ESG topics, and sustainability metrics." },
-    { icon: Shield, title: "Transparency Badges", description: "Tiered transparency certifications based on disclosure quality and verification." },
-    { icon: TrendingUp, title: "Benchmarking", description: "Compare companies against industry peers on ESG transparency and performance." },
-    { icon: Eye, title: "Participatory Verification", description: "Crowdsourced accountability where stakeholders validate corporate claims." },
-    { icon: Network, title: "Knowledge Graphs", description: "Structured relationships between companies, certifications, and ESG metrics." },
-    { icon: Target, title: "Goal Tracking", description: "Monitor corporate sustainability goals, timelines, and accomplishments." },
-    { icon: Lightbulb, title: "Opportunity Board", description: "Discover ESG jobs, fellowships, programs, and events in one place." },
+    { icon: BarChart3, title: "ESG Report Cards", description: "AI-generated sustainability report cards with verified data from multiple sources, giving every company a clear ESG scorecard." },
+    { icon: Search, title: "Smart Search", description: "AI-powered search across companies, ESG topics, and sustainability metrics — find what matters instantly." },
+    { icon: Shield, title: "Transparency Badges", description: "Tiered transparency certifications (Bronze → Platinum) based on disclosure quality and third-party verification." },
+    { icon: TrendingUp, title: "Benchmarking", description: "Compare companies against industry peers with interactive charts across ESG performance dimensions." },
+    { icon: Eye, title: "Participatory Verification", description: "Crowdsourced accountability where certifiers, partners, and communities validate corporate claims." },
+    { icon: Network, title: "Knowledge Graphs", description: "Structured, explorable relationships between companies, certifications, standards, and ESG metrics." },
+    { icon: Target, title: "Goal Tracking", description: "Monitor corporate sustainability goals with visual timelines, milestones, and accomplishment tracking." },
+    { icon: Lightbulb, title: "Opportunity Board", description: "Discover ESG jobs, fellowships, programs, and events — all curated in one place." },
   ];
 
   return (
-    <section id="features" className="py-24">
+    <section id="features" className="py-28">
       <div className="max-w-6xl mx-auto px-6">
-        <div className="text-center mb-16">
+        <div className="text-center mb-20">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">Platform Features</h2>
           <p className="text-muted max-w-xl mx-auto text-lg">
             Everything you need to understand, track, and improve corporate sustainability.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
-          {features.map((f) => {
-            const Icon = f.icon;
-            return (
-              <div key={f.title} className="bg-card rounded-xl border border-border p-5 hover:border-accent hover:shadow-md transition-all group">
-                <div className="w-10 h-10 rounded-lg bg-emerald-50 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
-                  <Icon size={18} className="text-env" />
+        <div className="flex flex-col md:flex-row gap-10">
+          {/* Right: Visual preview */}
+          <div className="flex-1 min-w-0 order-2 md:order-1">
+            <div className="bg-card rounded-2xl border border-border overflow-hidden shadow-xl">
+              <div className="bg-gray-50 border-b border-border px-4 py-2.5 flex items-center gap-2">
+                <div className="flex gap-1.5">
+                  <div className="w-2.5 h-2.5 rounded-full bg-red-400" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-yellow-400" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-green-400" />
                 </div>
-                <h3 className="text-sm font-semibold mb-1">{f.title}</h3>
-                <p className="text-xs text-muted leading-relaxed">{f.description}</p>
+                <div className="flex-1 flex justify-center">
+                  <div className="bg-white rounded-md px-4 py-0.5 text-xs text-muted border border-border">app.impatico.org</div>
+                </div>
               </div>
-            );
-          })}
+              <div className="p-6 min-h-[420px]">
+                {activeFeature === 0 && <FeatureReportCards />}
+                {activeFeature === 1 && <FeatureSmartSearch />}
+                {activeFeature === 2 && <FeatureTransparencyBadges />}
+                {activeFeature === 3 && <FeatureBenchmarking />}
+                {activeFeature === 4 && <FeatureVerification />}
+                {activeFeature === 5 && <FeatureKnowledgeGraph />}
+                {activeFeature === 6 && <FeatureGoalTracking />}
+                {activeFeature === 7 && <FeatureOpportunities />}
+              </div>
+            </div>
+          </div>
+
+          {/* Left: Feature selector */}
+          <div className="md:w-[320px] shrink-0 order-1 md:order-2">
+            <div className="grid grid-cols-2 md:grid-cols-1 gap-2">
+              {features.map((f, i) => {
+                const Icon = f.icon;
+                const isActive = i === activeFeature;
+                return (
+                  <button
+                    key={f.title}
+                    onClick={() => setActiveFeature(i)}
+                    className={`text-left p-4 rounded-xl transition-all duration-300 ${
+                      isActive
+                        ? "bg-card shadow-md border border-border"
+                        : "hover:bg-card/50 border border-transparent"
+                    }`}
+                  >
+                    <div className="flex items-start gap-3">
+                      <div className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
+                        isActive ? "bg-env/10" : "bg-gray-50"
+                      }`}>
+                        <Icon size={16} className={isActive ? "text-env" : "text-muted"} />
+                      </div>
+                      <div>
+                        <h3 className={`text-sm font-semibold transition-colors ${isActive ? "text-foreground" : "text-muted"}`}>
+                          {f.title}
+                        </h3>
+                        {isActive && (
+                          <p className="text-xs text-muted leading-relaxed mt-1 animate-fade-in-up">
+                            {f.description}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </div>
     </section>
+  );
+}
+
+/* ── Feature Visuals ── */
+function FeatureReportCards() {
+  return (
+    <div className="space-y-4">
+      <p className="text-xs font-semibold text-muted mb-2">Company ESG Report Card</p>
+      <div className="bg-background rounded-xl border border-border p-4 animate-fade-in-up">
+        <div className="flex items-center gap-3 mb-4">
+          <div className="flex items-center gap-0.5">
+            <svg width={12} height={12} viewBox="0 0 20 20"><polygon points="10,2 18,18 2,18" fill="#D97706" /></svg>
+            <svg width={12} height={12} viewBox="0 0 20 20"><circle cx="10" cy="5" r="4.5" fill="#0E6B4F" /><circle cx="5" cy="10" r="4.5" fill="#0E6B4F" /><circle cx="15" cy="10" r="4.5" fill="#0E6B4F" /><circle cx="10" cy="15" r="4.5" fill="#0E6B4F" /></svg>
+            <svg width={12} height={12} viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="#3B5FA0" /></svg>
+          </div>
+          <span className="text-sm font-bold">Impatico</span>
+          <span className="ml-auto text-xs text-env font-medium px-2 py-0.5 bg-emerald-50 rounded-full border border-emerald-200">Score: 87/100</span>
+        </div>
+        <div className="space-y-3">
+          {[
+            { label: "Environmental", score: 87, color: "bg-env" },
+            { label: "Social", score: 75, color: "bg-social" },
+            { label: "Governance", score: 82, color: "bg-gov" },
+          ].map((row, i) => (
+            <div key={row.label} className="animate-fade-in-up" style={{ animationDelay: `${0.2 + i * 0.12}s` }}>
+              <div className="flex items-center justify-between text-xs mb-1">
+                <span>{row.label}</span>
+                <span className="font-bold">{row.score}</span>
+              </div>
+              <div className="bg-gray-100 rounded-full h-2.5 overflow-hidden">
+                <div className={`h-full rounded-full ${row.color} animate-grow-bar`} style={{ width: `${row.score}%`, animationDelay: `${0.4 + i * 0.15}s` }} />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="grid grid-cols-3 gap-3">
+        {[{ label: "Reports", val: "12" }, { label: "Certifications", val: "5" }, { label: "Ratings", val: "8" }].map((s, i) => (
+          <div key={s.label} className="bg-background rounded-lg border border-border p-3 text-center animate-scale-in" style={{ animationDelay: `${0.5 + i * 0.1}s` }}>
+            <p className="text-lg font-bold">{s.val}</p>
+            <p className="text-xs text-muted">{s.label}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function FeatureSmartSearch() {
+  const results = ["Walmart", "Impatico", "Patagonia", "Unilever"];
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center gap-2 bg-background rounded-xl px-4 py-3 border border-border animate-fade-in-up">
+        <Search size={16} className="text-muted" />
+        <span className="text-sm">carbon neutral companies in retail</span>
+        <span className="ml-auto w-2 h-4 bg-env animate-pulse rounded-sm" />
+      </div>
+      <div className="flex gap-2 animate-fade-in-up delay-200" style={{ animationDelay: "0.2s" }}>
+        {["Type: Public", "Sector: Retail", "Region: North America"].map(f => (
+          <span key={f} className="px-2.5 py-1 text-xs rounded-full bg-emerald-50 text-env border border-emerald-200">{f}</span>
+        ))}
+      </div>
+      <div className="bg-background rounded-xl border border-border divide-y divide-border">
+        {results.map((name, i) => (
+          <div key={name} className="flex items-center gap-3 px-4 py-3 animate-slide-in-left" style={{ animationDelay: `${0.3 + i * 0.1}s` }}>
+            <div className="w-8 h-8 rounded-lg bg-accent flex items-center justify-center text-xs font-bold">{name[0]}</div>
+            <div className="flex-1">
+              <p className="text-sm font-semibold">{name}</p>
+              <p className="text-xs text-muted">Score: {90 - i * 5}/100 &middot; {["Retail", "Software", "Apparel", "Consumer Goods"][i]}</p>
+            </div>
+            <div className="flex gap-1">
+              <div className="w-2.5 h-2.5 rounded-sm bg-env" />
+              <div className="w-2.5 h-2.5 rounded-sm bg-social" />
+              <div className="w-2.5 h-2.5 rounded-sm bg-gov" />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function FeatureTransparencyBadges() {
+  return (
+    <div className="space-y-5">
+      <p className="text-xs font-semibold text-muted">Transparency Tier System</p>
+      <div className="flex items-end gap-4 justify-center py-6">
+        {[
+          { tier: "Bronze", pct: 40, active: false },
+          { tier: "Silver", pct: 60, active: false },
+          { tier: "Gold", pct: 80, active: true },
+          { tier: "Platinum", pct: 95, active: false },
+        ].map((b, i) => (
+          <div key={b.tier} className="flex flex-col items-center animate-scale-in" style={{ animationDelay: `${0.15 + i * 0.15}s` }}>
+            <div className={`w-16 rounded-t-lg ${b.active ? "bg-gov" : "bg-gray-200"} animate-grow-bar`}
+                 style={{ height: `${b.pct * 1.8}px`, animationDelay: `${0.3 + i * 0.2}s` }} />
+            <div className={`mt-2 w-12 h-12 rounded-full flex items-center justify-center ${b.active ? "bg-gov/10 animate-pulse-glow" : "bg-gray-50"}`}>
+              <Shield size={20} className={b.active ? "text-gov" : "text-gray-300"} />
+            </div>
+            <span className={`text-xs mt-1 ${b.active ? "font-bold text-gov" : "text-muted"}`}>{b.tier}</span>
+          </div>
+        ))}
+      </div>
+      <div className="bg-background rounded-xl border border-border p-4 animate-fade-in-up delay-500" style={{ animationDelay: "0.6s" }}>
+        <p className="text-xs font-semibold mb-3">Gold Tier Criteria</p>
+        <div className="grid grid-cols-2 gap-2">
+          {["Public ESG report published", "Third-party data assurance", "TCFD-aligned disclosures", "Science-based targets set", "Stakeholder engagement program", "Annual progress reporting"].map((c, i) => (
+            <div key={c} className="flex items-center gap-2 text-xs animate-fade-in-up" style={{ animationDelay: `${0.7 + i * 0.08}s` }}>
+              <CheckCircle size={12} className={i < 5 ? "text-env" : "text-gray-300"} />
+              <span className={i < 5 ? "" : "text-muted"}>{c}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function FeatureBenchmarking() {
+  const companies = [
+    { name: "Patagonia", e: 92, s: 88, g: 78 },
+    { name: "Impatico", e: 87, s: 75, g: 82 },
+    { name: "Unilever", e: 72, s: 80, g: 70 },
+    { name: "Walmart", e: 68, s: 65, g: 74 },
+    { name: "Tesla", e: 60, s: 45, g: 55 },
+  ];
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center justify-between animate-fade-in-up">
+        <p className="text-xs font-semibold">ESG Benchmark Comparison</p>
+        <div className="flex gap-3 text-xs">
+          <span className="flex items-center gap-1"><div className="w-2.5 h-2.5 rounded-sm bg-env" /> Environmental</span>
+          <span className="flex items-center gap-1"><div className="w-2.5 h-2.5 rounded-sm bg-social" /> Social</span>
+          <span className="flex items-center gap-1"><div className="w-2.5 h-2.5 rounded-sm bg-gov" /> Governance</span>
+        </div>
+      </div>
+      <div className="bg-background rounded-xl border border-border p-4">
+        <div className="flex items-end gap-3 h-44">
+          {companies.map((c, ci) => (
+            <div key={c.name} className="flex-1 flex items-end gap-0.5 justify-center">
+              {[c.e, c.s, c.g].map((val, vi) => (
+                <div
+                  key={vi}
+                  className={`w-3 rounded-t ${vi === 0 ? "bg-env" : vi === 1 ? "bg-social" : "bg-gov"} animate-grow-bar`}
+                  style={{ height: `${val * 1.6}px`, animationDelay: `${0.2 + ci * 0.12 + vi * 0.06}s` }}
+                />
+              ))}
+            </div>
+          ))}
+        </div>
+        <div className="flex gap-3 mt-2 border-t border-border pt-2">
+          {companies.map(c => (
+            <span key={c.name} className="flex-1 text-xs text-center text-muted">{c.name}</span>
+          ))}
+        </div>
+      </div>
+      <div className="bg-background rounded-xl border border-border p-4 animate-fade-in-up delay-500" style={{ animationDelay: "0.6s" }}>
+        <p className="text-xs text-muted"><strong className="text-foreground">Insight:</strong> Patagonia leads in environmental transparency while Impatico excels in governance practices across the peer group.</p>
+      </div>
+    </div>
+  );
+}
+
+function FeatureVerification() {
+  return (
+    <div className="space-y-4">
+      <p className="text-xs font-semibold text-muted">Participatory Verification Feed</p>
+      <div className="space-y-3">
+        {[
+          { claim: "Carbon neutral operations by 2030", verifier: "Science Based Targets Initiative", status: "Verified", time: "2h ago" },
+          { claim: "100% renewable energy in EU facilities", verifier: "RE100 / Climate Group", status: "Verified", time: "5h ago" },
+          { claim: "Zero waste to landfill certification", verifier: "TRUE Zero Waste", status: "Pending review", time: "1d ago" },
+          { claim: "Living wage across supply chain", verifier: "Fair Wage Network", status: "Under review", time: "2d ago" },
+        ].map((item, i) => (
+          <div key={item.claim} className="bg-background rounded-xl border border-border p-4 flex items-start gap-3 animate-slide-in-right" style={{ animationDelay: `${0.15 + i * 0.12}s` }}>
+            <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
+              item.status === "Verified" ? "bg-emerald-50" : "bg-amber-50"
+            }`}>
+              {item.status === "Verified"
+                ? <CheckCircle size={16} className="text-env" />
+                : <Eye size={16} className="text-gov" />
+              }
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="text-xs font-semibold">{item.claim}</p>
+              <p className="text-xs text-muted">{item.verifier} &middot; {item.time}</p>
+            </div>
+            <span className={`text-xs font-medium px-2 py-0.5 rounded-full shrink-0 ${
+              item.status === "Verified" ? "bg-emerald-50 text-env" : "bg-amber-50 text-gov"
+            }`}>{item.status}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function FeatureKnowledgeGraph() {
+  const nodes = [
+    { x: 50, y: 50, label: "Impatico", size: 22, color: "#0E6B4F" },
+    { x: 20, y: 25, label: "GRI", size: 14, color: "#3B5FA0" },
+    { x: 80, y: 20, label: "TCFD", size: 14, color: "#3B5FA0" },
+    { x: 15, y: 70, label: "RE100", size: 12, color: "#D97706" },
+    { x: 85, y: 75, label: "CDP", size: 14, color: "#D97706" },
+    { x: 50, y: 15, label: "SASB", size: 12, color: "#3B5FA0" },
+    { x: 30, y: 85, label: "SBTi", size: 13, color: "#0E6B4F" },
+    { x: 72, y: 88, label: "UN SDGs", size: 13, color: "#0E6B4F" },
+  ];
+  const edges = [[0,1],[0,2],[0,3],[0,4],[0,5],[1,5],[2,4],[3,6],[4,7],[6,7]];
+
+  return (
+    <div className="space-y-4">
+      <p className="text-xs font-semibold text-muted">ESG Knowledge Graph Explorer</p>
+      <div className="bg-background rounded-xl border border-border p-4 relative animate-fade-in-up" style={{ height: 320 }}>
+        <svg width="100%" height="100%" viewBox="0 0 100 100" className="absolute inset-0">
+          {edges.map(([a, b], i) => (
+            <line key={i} x1={nodes[a].x} y1={nodes[a].y} x2={nodes[b].x} y2={nodes[b].y}
+                  stroke="#B8CFBE" strokeWidth="0.3" opacity="0.6" className="animate-fade-in-up" style={{ animationDelay: `${0.3 + i * 0.05}s` }} />
+          ))}
+        </svg>
+        {nodes.map((node, i) => (
+          <div
+            key={node.label}
+            className="absolute flex flex-col items-center animate-scale-in"
+            style={{ left: `${node.x}%`, top: `${node.y}%`, transform: "translate(-50%, -50%)", animationDelay: `${0.2 + i * 0.1}s` }}
+          >
+            <div className="rounded-full flex items-center justify-center text-white font-bold shadow-md"
+                 style={{ width: node.size * 1.8, height: node.size * 1.8, backgroundColor: node.color, fontSize: node.size * 0.42 }}>
+              {node.label[0]}
+            </div>
+            <span className="text-xs mt-0.5 font-medium whitespace-nowrap" style={{ fontSize: 9 }}>{node.label}</span>
+          </div>
+        ))}
+      </div>
+      <p className="text-xs text-muted animate-fade-in-up delay-800" style={{ animationDelay: "1s" }}>
+        <strong className="text-foreground">Explore</strong> connections between companies, frameworks, certifications, and sustainability metrics.
+      </p>
+    </div>
+  );
+}
+
+function FeatureGoalTracking() {
+  const goals = [
+    { label: "Carbon Neutral Ops", target: "2028", progress: 65, status: "On Track" },
+    { label: "100% Renewable Energy", target: "2030", progress: 42, status: "On Track" },
+    { label: "Zero Waste Certified", target: "2027", progress: 80, status: "Ahead" },
+    { label: "Living Wage Supply Chain", target: "2029", progress: 35, status: "At Risk" },
+  ];
+  return (
+    <div className="space-y-4">
+      <p className="text-xs font-semibold text-muted">Sustainability Goal Tracker</p>
+      <div className="space-y-3">
+        {goals.map((g, i) => (
+          <div key={g.label} className="bg-background rounded-xl border border-border p-4 animate-fade-in-up" style={{ animationDelay: `${0.1 + i * 0.12}s` }}>
+            <div className="flex items-center justify-between mb-2">
+              <div>
+                <p className="text-xs font-semibold">{g.label}</p>
+                <p className="text-xs text-muted">Target: {g.target}</p>
+              </div>
+              <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${
+                g.status === "Ahead" ? "bg-emerald-50 text-env" :
+                g.status === "On Track" ? "bg-blue-50 text-social" :
+                "bg-amber-50 text-gov"
+              }`}>{g.status}</span>
+            </div>
+            <div className="bg-gray-100 rounded-full h-3 overflow-hidden">
+              <div
+                className={`h-full rounded-full animate-grow-bar ${
+                  g.status === "Ahead" ? "bg-env" : g.status === "On Track" ? "bg-social" : "bg-gov"
+                }`}
+                style={{ width: `${g.progress}%`, animationDelay: `${0.3 + i * 0.15}s` }}
+              />
+            </div>
+            <p className="text-xs text-right text-muted mt-1">{g.progress}% complete</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function FeatureOpportunities() {
+  const opps = [
+    { title: "ESG Data Analyst Internship", org: "Impatico", type: "Internship", loc: "Los Angeles, CA" },
+    { title: "Sustainability Reporting Workshop", org: "GRI", type: "Program", loc: "Virtual" },
+    { title: "Climate Finance Fellowship", org: "UN Global Compact", type: "Fellowship", loc: "New York, NY" },
+    { title: "Impact Measurement Hackathon", org: "WBA", type: "Event", loc: "Virtual" },
+  ];
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center justify-between animate-fade-in-up">
+        <p className="text-xs font-semibold text-muted">Opportunity Board</p>
+        <div className="flex gap-1.5">
+          {["All", "Jobs", "Programs", "Events"].map((f, i) => (
+            <span key={f} className={`px-2.5 py-1 text-xs rounded-full ${i === 0 ? "bg-env text-white" : "bg-gray-50 border border-border"}`}>{f}</span>
+          ))}
+        </div>
+      </div>
+      <div className="space-y-2">
+        {opps.map((o, i) => (
+          <div key={o.title} className="bg-background rounded-xl border border-border p-4 flex items-center gap-3 animate-slide-in-left" style={{ animationDelay: `${0.15 + i * 0.1}s` }}>
+            <div className="w-10 h-10 rounded-lg bg-emerald-50 flex items-center justify-center shrink-0">
+              <Lightbulb size={18} className="text-env" />
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="text-xs font-semibold">{o.title}</p>
+              <p className="text-xs text-muted">{o.org} &middot; {o.loc}</p>
+            </div>
+            <span className="px-2 py-0.5 text-xs rounded-full bg-emerald-50 text-env border border-emerald-200 shrink-0">{o.type}</span>
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }
 
