@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Heart, MessageCircle, Share2, Flag, Pencil, ChevronDown, ChevronUp } from "lucide-react";
 import { Avatar } from "./Avatar";
 import { ESGDots } from "./ESGIndicators";
@@ -46,8 +47,13 @@ export function PostCard({ post, expanded = false }: { post: Post; expanded?: bo
       {post.images && post.images.length > 0 && (
         <div className="flex gap-2 mb-3">
           {post.images.map((img, i) => (
-            <div key={i} className="flex-1 h-40 bg-gradient-to-br from-emerald-100 to-blue-100 rounded-lg overflow-hidden flex items-center justify-center">
-              <span className="text-xs text-muted">{i === 0 ? "Nature" : "Innovation"}</span>
+            <div key={i} className="flex-1 h-48 relative rounded-lg overflow-hidden">
+              <Image
+                src={img}
+                alt={`Post image ${i + 1}`}
+                fill
+                className="object-cover"
+              />
             </div>
           ))}
         </div>

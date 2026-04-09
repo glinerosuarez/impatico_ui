@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { ChevronRight } from "lucide-react";
 import { Avatar } from "./Avatar";
 import { CompanyLogo } from "./Logo";
@@ -36,7 +37,9 @@ export function FeedRightSidebar() {
         <div className="space-y-3">
           {groups.slice(0, 3).map((g) => (
             <Link key={g.id} href={`/group/${g.id}`} className="flex items-start gap-3 hover:bg-hover rounded-lg p-1.5 -mx-1.5 transition-colors">
-              <Avatar name={g.name} size={32} />
+              <div className="w-8 h-8 rounded-full overflow-hidden shrink-0 relative">
+                <Image src={g.avatar} alt={g.name} fill className="object-cover" />
+              </div>
               <div className="min-w-0">
                 <p className="text-sm font-medium truncate">{g.name}</p>
                 <p className="text-xs text-muted line-clamp-2">{g.description}</p>

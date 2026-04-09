@@ -10,12 +10,12 @@ export const voices: Voice[] = [
 ];
 
 export const groups: Group[] = [
-  { id: "g1", name: "Climate Action Network", description: "Discussing corporate climate strategies, net-zero commitments, and environmental impact reporting.", avatar: "/groups/1.jpg", members: 1240, createdDate: "March 20, 2026", bannerImage: "/banners/canyon.jpg" },
-  { id: "g2", name: "ESG Data & Analytics", description: "For professionals working with ESG data, ratings, and sustainability metrics.", avatar: "/groups/2.jpg", members: 890, createdDate: "February 15, 2026", bannerImage: "/banners/canyon.jpg" },
-  { id: "g3", name: "Responsible Investing", description: "Exploring sustainable investment strategies, ESG integration, and impact measurement.", avatar: "/groups/3.jpg", members: 2100, createdDate: "January 10, 2026", bannerImage: "/banners/canyon.jpg" },
-  { id: "g4", name: "Supply Chain Ethics", description: "Examining labor practices, human rights due diligence, and ethical sourcing in global supply chains.", avatar: "/groups/4.jpg", members: 560, createdDate: "March 5, 2026", bannerImage: "/banners/canyon.jpg" },
-  { id: "g5", name: "Corporate Governance Forum", description: "Discussing board composition, executive compensation, and shareholder rights.", avatar: "/groups/5.jpg", members: 780, createdDate: "February 28, 2026", bannerImage: "/banners/canyon.jpg" },
-  { id: "g6", name: "Green Tech Innovations", description: "Sharing breakthroughs in clean technology, renewable energy, and sustainable materials.", avatar: "/groups/6.jpg", members: 1560, createdDate: "January 22, 2026", bannerImage: "/banners/canyon.jpg" },
+  { id: "g1", name: "Climate Action Network", description: "Discussing corporate climate strategies, net-zero commitments, and environmental impact reporting.", avatar: "/groups/climate.jpg", members: 1240, createdDate: "March 20, 2026", bannerImage: "/banners/canyon.jpg" },
+  { id: "g2", name: "ESG Data & Analytics", description: "For professionals working with ESG data, ratings, and sustainability metrics.", avatar: "/groups/data.jpg", members: 890, createdDate: "February 15, 2026", bannerImage: "/banners/canyon.jpg" },
+  { id: "g3", name: "Responsible Investing", description: "Exploring sustainable investment strategies, ESG integration, and impact measurement.", avatar: "/groups/investing.jpg", members: 2100, createdDate: "January 10, 2026", bannerImage: "/banners/canyon.jpg" },
+  { id: "g4", name: "Supply Chain Ethics", description: "Examining labor practices, human rights due diligence, and ethical sourcing in global supply chains.", avatar: "/groups/supply-chain.jpg", members: 560, createdDate: "March 5, 2026", bannerImage: "/banners/canyon.jpg" },
+  { id: "g5", name: "Corporate Governance Forum", description: "Discussing board composition, executive compensation, and shareholder rights.", avatar: "/groups/governance.jpg", members: 780, createdDate: "February 28, 2026", bannerImage: "/banners/canyon.jpg" },
+  { id: "g6", name: "Green Tech Innovations", description: "Sharing breakthroughs in clean technology, renewable energy, and sustainable materials.", avatar: "/groups/greentech.jpg", members: 1560, createdDate: "January 22, 2026", bannerImage: "/banners/canyon.jpg" },
 ];
 
 const makeComment = (id: string, text: string): Comment => ({
@@ -48,7 +48,7 @@ export const posts: Post[] = [
     group: groups[1],
     date: "Mar. 29",
     content: "The latest ISSB standards are reshaping how companies report sustainability data. This shift toward standardized disclosure frameworks will significantly improve comparability across industries and geographies.",
-    images: ["/images/canyon.jpg", "/images/tech.jpg"],
+    images: ["/posts/forest-aerial.jpg", "/posts/data-dashboard.jpg"],
     esgTags: ["environment", "governance"],
     likes: 42,
     shares: 15,
@@ -64,7 +64,7 @@ export const posts: Post[] = [
     group: groups[2],
     date: "Mar. 28",
     content: "New research shows that companies with strong ESG performance consistently outperform peers on risk-adjusted returns over 5+ year horizons. The data is becoming increasingly clear — sustainability and profitability are not at odds.",
-    images: ["/images/canyon.jpg", "/images/tech.jpg"],
+    images: ["/posts/green-city.jpg", "/posts/team-meeting.jpg"],
     esgTags: ["environment", "social", "governance"],
     likes: 67,
     shares: 31,
